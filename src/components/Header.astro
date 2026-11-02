@@ -1,0 +1,116 @@
+---
+// 必要に応じてプロパティとして受け取れるように設定
+export interface Props {
+  siteTitle?: string;
+  logoUrl?: string;
+  homeUrl?: string;
+}
+
+const { 
+  siteTitle = "奈良女子大学工学部", 
+  logoUrl = "https://eng.nara-wu.ac.jp/wp-content/uploads/2026/10/ロゴ.png",
+  homeUrl = "https://eng.nara-wu.ac.jp/" 
+} = Astro.props;
+---
+
+<header class="site-header">
+  <!-- ******************* The Navbar Area ******************* -->
+  <div id="wrapper-navbar" class="scrollbar scrollbar-thumb-rounded scrollbar-thumb-black">
+
+    <a class="skip-link sr-only sr-only-focusable" href="#content">コンテンツへスキップ</a>
+　　
+　　<nav id="main-nav" class="navbar navbar-expand-md navbar-dark bg-primary" aria-labelledby="main-nav-label">
+   
+
+      <h2 id="main-nav-label" class="sr-only">
+        メインナビゲーション
+      </h2>
+
+      <!-- Your site title as branding in the menu -->
+      <a href={homeUrl} class="navbar-brand custom-logo-link" rel="home" aria-current="page">
+        <img 
+          width="1792" 
+          height="1344" 
+          src={logoUrl} 
+          class="img-fluid" 
+          alt={siteTitle} 
+          decoding="async" 
+          fetchpriority="high" 
+        />
+      </a>
+      <!-- end custom logo -->
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="ナビゲーション切り替え">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- The WordPress Menu goes here -->
+      <div id="navbarNavDropdown" class="collapse navbar-collapse">
+        <ul id="main-menu" class="navbar-nav ml-auto">
+          
+          <!-- コンテンツ並べかえドロップダウン -->
+          <li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement" class="category-bar menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children dropdown nav-item">
+            <a title="コンテンツ並べかえ" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link" id="menu-item-dropdown-1529">コンテンツ並べかえ</a>
+            <ul class="dropdown-menu" aria-labelledby="menu-item-dropdown-1529" role="menu">
+              <li class="menu-item nav-item"><a title="プレス・報道・受賞" href="https://eng.nara-wu.ac.jp/archives/category/%e3%83%a1%e3%83%87%e3%82%a3%e3%82%a2%e6%8e%b2%e8%bc%89/" class="dropdown-item">プレス・報道・受賞</a></li>
+              <li class="menu-item nav-item"><a title="コラム" href="https://eng.nara-wu.ac.jp/archives/category/3column/" class="dropdown-item">コラム</a></li>
+              <li class="menu-item nav-item"><a title="工学部の案内" href="https://eng.nara-wu.ac.jp/archives/category/2kougaku/" class="dropdown-item">工学部の案内</a></li>
+              <li class="menu-item nav-item"><a title="大学院について" href="https://eng.nara-wu.ac.jp/graduate/" class="dropdown-item">大学院について</a></li>
+              <li class="menu-item nav-item"><a title="入試関連" href="https://eng.nara-wu.ac.jp/archives/category/1admission/" class="dropdown-item">入試関連</a></li>
+              <li class="menu-item nav-item"><a title="実験機器と設備" href="https://eng.nara-wu.ac.jp/archives/category/environment/" class="dropdown-item">実験機器と設備</a></li>
+              <li class="menu-item nav-item"><a title="企業・地域連携" href="https://eng.nara-wu.ac.jp/cooperation/" class="dropdown-item">企業・地域連携</a></li>
+              <li class="menu-item nav-item"><a title="研究エリア別全て" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/" class="dropdown-item">研究エリア別全て</a></li>
+              <li class="child menu-item nav-item"><a title="人間情報分野" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/%e4%ba%ba%e9%96%93%e6%83%85%e5%a0%b1%e5%88%86%e9%87%8e/" class="dropdown-item">– 人間情報分野</a></li>
+              <li class="child menu-item nav-item"><a title="生体医工学エリア" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/%e4%ba%ba%e9%96%93%e6%83%85%e5%a0%b1%e5%88%86%e9%87%8e/%e7%94%9f%e4%bd%93%e5%8c%bb%e5%b7%a5%e5%ad%a6%e3%82%a8%e3%83%aa%e3%82%a2/" class="dropdown-item">生体医工学エリア</a></li>
+              <li class="child menu-item nav-item"><a title="情報エリア" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/%e4%ba%ba%e9%96%93%e6%83%85%e5%a0%b1%e5%88%86%e9%87%8e/%e6%83%85%e5%a0%b1%e3%82%a8%e3%83%aa%e3%82%a2/" class="dropdown-item">情報エリア</a></li>
+              <li class="menu-item nav-item"><a title="環境デザイン分野" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/%e7%92%b0%e5%a2%83%e3%83%87%e3%82%b6%e3%82%a4%e3%83%b3%e5%88%86%e9%87%8e/" class="dropdown-item">– 環境デザイン分野</a></li>
+              <li class="child menu-item nav-item"><a title="人間環境エリア" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/%e7%92%b0%e5%a2%83%e3%83%87%e3%82%b6%e3%82%a4%e3%83%b3%e5%88%86%e9%87%8e/%e4%ba%ba%e9%96%93%e7%92%b0%e5%a2%83%e3%82%a8%e3%83%aa%e3%82%a2/" class="dropdown-item">人間環境エリア</a></li>
+              <li class="child menu-item nav-item"><a title="材料工学エリア" href="https://eng.nara-wu.ac.jp/archives/category/%e5%b7%a5%e5%ad%a6%e9%83%a8%e3%81%ae%e5%88%86%e9%87%8e%e3%81%a8%e9%a0%98%e5%9f%9f/%e7%92%b0%e5%a2%83%e3%83%87%e3%82%b6%e3%82%a4%e3%83%b3%e5%88%86%e9%87%8e/%e6%9d%90%e6%96%99%e5%b7%a5%e5%ad%a6%e3%82%a8%e3%83%aa%e3%82%a2/" class="dropdown-item">材料工学エリア</a></li>
+            </ul>
+          </li>
+
+          <!-- 各種リンクメニュー -->
+          <li class="menu-item menu-item-home active nav-item"><a title="Home" href="/" class="nav-link" aria-current="page">Home</a></li>
+          
+          <li class="menu-item menu-item-has-children dropdown nav-item">
+            <a title="工学部について" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link">工学部について</a>
+            <ul class="dropdown-menu" role="menu">
+              <li class="menu-item nav-item"><a title="学びと特徴" href="https://eng.nara-wu.ac.jp/about-nwu-eng/" class="dropdown-item">学びと特徴</a></li>
+              <li class="menu-item nav-item"><a title="専門領域と担当教員" href="https://eng.nara-wu.ac.jp/curriculum-4areas/" class="dropdown-item">専門領域と担当教員</a></li>
+              <li class="menu-item nav-item"><a title="特色あるカリキュラム" href="https://eng.nara-wu.ac.jp/curriculum/" class="dropdown-item">特色あるカリキュラム</a></li>
+              <li class="menu-item nav-item"><a title="H棟フロアと構内案内" href="https://eng.nara-wu.ac.jp/map-floorplan/" class="dropdown-item">H棟フロアと構内案内</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item menu-item-has-children dropdown nav-item">
+            <a title="受験生の方へ" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link">受験生の方へ</a>
+            <ul class="dropdown-menu" role="menu">
+              <li class="menu-item nav-item"><a title="受験生向け特設サイト" target="_blank" rel="noopener noreferrer" href="https://www.nara-wu.ac.jp/nwu/juken/ouen/eng/" class="dropdown-item">受験生向け特設サイト</a></li>
+              <li class="menu-item nav-item"><a title="入試情報(入試課)" target="_blank" rel="noopener noreferrer" href="http://www.nara-wu.ac.jp/nyusi/nyusi2_a.html" class="dropdown-item">入試情報(入試課)</a></li>
+              <li class="menu-item nav-item"><a title="探究力入試[Q3]の計画書作成について" href="https://eng.nara-wu.ac.jp/admission-3-q/" class="dropdown-item">探究力入試[Q3]の計画書作成について</a></li>
+              <li class="menu-item nav-item"><a title="編入学試験について" href="https://eng.nara-wu.ac.jp/transfer-admission/" class="dropdown-item">編入学試験について</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item nav-item"><a title="大学院について" href="https://eng.nara-wu.ac.jp/graduate/" class="nav-link">大学院について</a></li>
+          <li class="menu-item nav-item"><a title="スタッフ紹介" href="https://eng.nara-wu.ac.jp/staff/" class="nav-link">スタッフ紹介</a></li>
+          <li class="menu-item nav-item"><a title="企業・地域連携" href="https://eng.nara-wu.ac.jp/cooperation/" class="nav-link">企業・地域連携</a></li>
+          
+          <li class="menu-item menu-item-has-children dropdown nav-item">
+            <a title="実験機器と設備" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle nav-link">実験機器と設備</a>
+            <ul class="dropdown-menu" role="menu">
+              <li class="menu-item nav-item"><a title="実験機器と設備紹介" href="https://eng.nara-wu.ac.jp/archives/category/environment/" class="dropdown-item">実験機器と設備紹介</a></li>
+              <li class="menu-item nav-item"><a title="NWU-Design-Lab" href="https://eng.nara-wu.ac.jp/ws-multipurpose/" class="dropdown-item">NWU-Design-Lab</a></li>
+            </ul>
+          </li>
+
+          <li class="topspace menu-item nav-item"><a title="お問い合わせ" href="https://eng.nara-wu.ac.jp/contact-form/" class="nav-link">お問い合わせ</a></li>
+          <li class="menu-item nav-item"><a title="English Info" href="https://eng.nara-wu.ac.jp/english-info/" class="nav-link">English Info</a></li>
+          <li class="menu-item nav-item"><a title="TOKYOスマート・カルチャー・プロジェクト" href="https://eng.nara-wu.ac.jp/tscp/" class="nav-link">TOKYOスマート・カルチャー・プロジェクト｜奈良女子大学 長谷研究室「複製される感性－森山大道」展覧会</a></li>
+
+        </ul>
+      </div>			
+    </nav><!-- .site-navigation -->
+
+  </div><!-- #wrapper-navbar end -->
+</header>

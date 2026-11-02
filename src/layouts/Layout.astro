@@ -1,0 +1,208 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "奈良女子大学工学部 – 奈良女子大学工学部の公式サイトです。" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+    }
+
+    {/* ================= 3カラムの物理的固定レイアウト ================= */}
+    .nwu-wrapper {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    {/* 1. 左サイドバー (固定幅: 260px) */}
+    .nwu-sidebar-left {
+      width: 260px;
+      background-color: #001a4d;
+      color: #ffffff;
+      padding: 24px 20px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nwu-sidebar-left a { color: #ffffff; text-decoration: none; }
+    .nwu-brand {
+      font-weight: bold;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      display: block;
+      margin-bottom: 25px;
+    }
+    .nwu-sort-btn {
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 15px;
+      background: rgba(255,255,255,0.05);
+    }
+    .nwu-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nwu-nav-list a {
+      display: block;
+      padding: 4px 0;
+      font-size: 0.95rem;
+    }
+    .nwu-nav-list a:hover { opacity: 0.7; }
+    .nwu-left-footer {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 15px;
+      margin-top: 20px;
+    }
+    .nwu-left-footer a { text-decoration: underline; }
+
+    {/* 2. 中央メインコンテンツ (可変幅) */}
+    .nwu-main {
+      flex: 1;
+      padding: 30px 40px;
+      background-color: #ffffff;
+      min-width: 0;
+    }
+    .nwu-main-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #111;
+    }
+    .nwu-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .nwu-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .nwu-card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background-color: #002366;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 3px;
+      z-index: 2;
+    }
+    .nwu-card-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background-color: #f1f5f9;
+    }
+    .nwu-card-date {
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      color: #64748b;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .nwu-card-title {
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+    .nwu-card-title a { color: #1e293b; text-decoration: none; }
+    .nwu-card-title a:hover { text-decoration: underline; }
+
+    {/* 3. 右サイドバー (固定幅: 300px) */}
+    .nwu-sidebar-right {
+      width: 300px;
+      background-color: #ffffff;
+      border-left: 1px solid #e2e8f0;
+      padding: 30px 20px;
+      flex-shrink: 0;
+    }
+    .nwu-widget {
+      margin-bottom: 30px;
+    }
+    .nwu-search-form {
+      display: flex;
+      width: 100%;
+    }
+    .nwu-search-input {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px 0 0 4px;
+      font-size: 0.9rem;
+    }
+    .nwu-search-btn {
+      background-color: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 0 12px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+    .nwu-widget-title {
+      font-size: 1rem;
+      font-weight: bold;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #1e293b;
+      margin-bottom: 12px;
+    }
+    .nwu-latest-list {
+      list-style: none;
+    }
+    .nwu-latest-list li {
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .nwu-latest-list a { color: #1e293b; text-decoration: none; display: block; }
+    .nwu-latest-list a:hover { text-decoration: underline; }
+    .nwu-latest-date { color: #64748b; font-size: 0.75rem; display: block; margin-top: 2px; }
+
+    .nwu-tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .nwu-tag-chip {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-decoration: none;
+    }
+    .nwu-tag-chip:hover { background-color: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <slot />
+</body>
+</html>

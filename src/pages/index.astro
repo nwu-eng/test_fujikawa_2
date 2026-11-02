@@ -1,0 +1,243 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { createClient } from 'microcms-js-sdk';
+
+// microCMSと接続する
+const client = createClient({
+  serviceDomain: import.meta.env.MICROCMS_SERVICE_DOMAIN,
+  apiKey: import.meta.env.MICROCMS_API_KEY,
+});
+
+// microCMSから移管済みの記事データを取得する
+const response = await client.get({
+  endpoint: 'contents', // ← ここをご自身のmicroCMSのAPI名に合わせて変更してください
+  queries: { limit: 20 }
+});
+
+const topics = response.contents;
+
+// 右側の新着情報やタグ（必要に応じて固定またはmicroCMSから取得）
+const latestNews = [
+  { title: "グッドデザイン賞受賞、工学部・長田直之教授", date: "2026-10-26" },
+  { title: "「世界のトップ2％の科学者」に本学部から三方裕司教授がランクインしました", date: "2026-10-26" }
+];
+
+const tags = [
+  "DMG森精機", "KTC", "TV報道", "VR", "アート＆デザイン", 
+  "イベント案内", "プレスリリース", "受賞・アワード", "女性と工学", "研究"
+];
+---
+
+<Layout title="奈良女子大学工学部 – 奈良女子大学工学部の公式サイトです。">
+  <div class="nwu-green-tab">トピックス</div>
+
+  <div class="nwu-app">
+
+    {/* 1. 左サイドバー */}
+    <aside class="nwu-left">
+      <div class="nwu-brand">
+        <span class="uni-name">奈良女子大学</span>
+        <span class="fac-name">工学部 / 大学院</span>
+        <span class="dep-name">工学専攻</span>
+      </div>
+
+      <div class="nwu-sort">
+        コンテンツ並べかえ <span class="sort-arrow">▼</span>
+      </div>
+
+      <ul class="nwu-menu">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">工学部について <span class="arrow">▼</span></a></li>
+        <li><a href="#">受験生の方へ <span class="arrow">▼</span></a></li>
+        <li><a href="#">大学院について</a></li>
+        <li><a href="#">スタッフ紹介</a></li>
+        <li><a href="#">企業・地域連携</a></li>
+        <li><a href="#">実験機器と設備 <span class="arrow">▼</span></a></li>
+        <li><a href="#">お問い合わせ</a></li>
+        <li><a href="#">English Info</a></li>
+      </ul>
+
+      <div class="nwu-left-foot">
+        <p>国立大学法人<br>奈良国立大学機構 <a href="#">奈良女子大学</a></p>
+        <p class="zip">〒630-8506<br>奈良市北魚屋西町</p>
+        <p class="copy">© 奈良女子大学工学部</p>
+      </div>
+    </aside>
+
+    {/* 2. 中央メインコンテンツ：microCMSから取ってきた実際のデータをループ表示 */}
+    <main class="nwu-center">
+      <h1 class="nwu-heading">トピックス</h1>
+
+      <div class="nwu-masonry-grid">
+        {topics.map((item) => (
+          <article class="nwu-card">
+            <div class="nwu-card-meta-top">{item.category || "新着情報"}</div>
+            
+            <div class="nwu-img-wrapper">
+              {/* microCMSに登録されているサムネイル画像 */}
+              <img src={item.thumbnail?.url} alt={item.title} class="nwu-img" />
+              {/* 投稿日時 */}
+              <div class="nwu-date">{item.publishedAt ? item.publishedAt.split('T')[0] : ''}</div>
+            </div>
+            
+            {/* 記事タイトル */}
+            <h2 class="nwu-card-title">
+              <a href={`/posts/${item.id}`}>{item.title}</a>
+            </h2>
+          </article>
+        ))}
+      </div>
+    </main>
+
+    {/* 3. 右サイドバー */}
+    <aside class="nwu-right">
+      <div class="nwu-search">
+        <input type="search" placeholder="検索..." />
+        <button aria-label="検索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="white">
+            <path d="M13 5c-3.3 0-6 2.7-6 6 0 1.4.5 2.7 1.3 3.7l-3.8 3.8 1.1 1.1 3.8-3.8c1 .8 2.3 1.3 3.7 1.3 3.3 0 6-2.7 6-6S16.3 5 13 5zm0 10.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nwu-widget">
+        <h2>新着情報</h2>
+        <ul class="nwu-latest-list">
+          {latestNews.map((news) => (
+            <li>
+              <a href="#">{news.title}</a>
+              <span class="date">{news.date}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="nwu-widget">
+        <h2 class="no-border">#キーワード</h2>
+        <div class="nwu-tags">
+          {tags.map((tag) => (
+            <span class="nwu-tag">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</Layout>
+
+<style>
+  /* 安定の3カラム・デザインスタイル */
+  .nwu-app {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    background-color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    position: relative;
+  }
+  .nwu-green-tab {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #00cd52;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 10px 4px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    z-index: 100;
+    letter-spacing: 1px;
+  }
+  .nwu-left {
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    padding: 30px 15px 30px 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-right: 1px solid #eaeaea !important;
+    box-sizing: border-box !important;
+  }
+  .nwu-brand { margin-bottom: 25px; }
+  .nwu-brand span { display: block; }
+  .uni-name { font-size: 0.95rem; color: #444; font-weight: normal; }
+  .fac-name { font-size: 1.25rem; font-weight: bold; color: #000; line-height: 1.2; }
+  .dep-name { font-size: 1.25rem; font-weight: bold; color: #000; line-height: 1.2; margin-bottom: 5px; }
+  .nwu-sort {
+    border: 1px solid #d1d5db; color: #374151; padding: 6px 10px; border-radius: 2px;
+    font-size: 0.85rem; text-align: center; margin-bottom: 25px; background: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sort-arrow { font-size: 0.6rem; color: #666; }
+  .nwu-menu { list-style: none !important; padding: 0 !important; margin: 0 0 auto 0 !important; }
+  .nwu-menu li { margin-bottom: 12px !important; }
+  .nwu-menu a {
+    color: #1f2937 !important; text-decoration: none !important; font-size: 0.9rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nwu-menu a.active { font-weight: bold; color: #000000 !important; }
+  .nwu-menu .arrow { font-size: 0.6rem; color: #9ca3af; }
+  .nwu-left-foot {
+    font-size: 0.75rem; color: #4b5563; border-top: 1px solid #eaeaea;
+    padding-top: 15px; margin-top: 25px; line-height: 1.4;
+  }
+  .nwu-left-foot p { margin-bottom: 4px; }
+  .nwu-left-foot a { color: #1f2937; text-decoration: underline; font-weight: bold; }
+  .nwu-left-foot .zip { color: #9ca3af; margin-top: 8px; }
+  .nwu-left-foot .copy { color: #9ca3af; margin-top: 10px; font-size: 0.7rem; }
+  .nwu-center {
+    flex: 1 1 auto !important; min-width: 0 !important; padding: 30px !important;
+    background-color: #ffffff !important; box-sizing: border-box !important;
+  }
+  .nwu-heading { font-size: 1.15rem; font-weight: bold; margin-bottom: 20px; color: #111111; }
+  .nwu-masonry-grid {
+    display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 20px !important;
+  }
+  @media (max-width: 1200px) {
+    .nwu-masonry-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  .nwu-card { background: #ffffff; display: flex; flex-direction: column; margin-bottom: 10px; }
+  .nwu-card-meta-top { font-size: 0.72rem; color: #4b5563; margin-bottom: 3px; }
+  .nwu-img-wrapper { position: relative; width: 100%; background-color: #f3f4f6; }
+  .nwu-img { width: 100%; height: 140px; object-fit: cover; display: block; }
+  .nwu-date { font-size: 0.72rem; color: #9ca3af; padding: 4px 0; border-bottom: 1px solid #f3f4f6; }
+  .nwu-card-title { font-size: 0.82rem; font-weight: bold; padding-top: 6px; line-height: 1.35; margin: 0; }
+  .nwu-card-title a { color: #1f2937; text-decoration: none; }
+  .nwu-card-title a:hover { text-decoration: underline; }
+  .nwu-right {
+    width: 260px !important; min-width: 260px !important; max-width: 260px !important;
+    background-color: #ffffff !important; border-left: 1px solid #eaeaea !important;
+    padding: 30px 15px !important; box-sizing: border-box !important;
+  }
+  .nwu-search { display: flex; margin-bottom: 25px; }
+  .nwu-search input {
+    flex: 1; padding: 5px 8px; border: 1px solid #d1d5db; border-right: none;
+    border-radius: 2px 0 0 2px; font-size: 0.8rem;
+  }
+  .nwu-search button {
+    background: #1f2937; border: none; padding: 0 10px; border-radius: 0 2px 2px 0;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .nwu-widget { margin-bottom: 25px; }
+  .nwu-widget h2 {
+    font-size: 0.9rem; font-weight: bold; padding-bottom: 5px;
+    border-bottom: 1px solid #1f2937; margin-bottom: 10px; color: #111;
+  }
+  .nwu-widget h2.no-border { border-bottom: none; margin-bottom: 6px; }
+  .nwu-latest-list { list-style: none; padding: 0; margin: 0; }
+  .nwu-latest-list li { margin-bottom: 12px; font-size: 0.8rem; line-height: 1.35; }
+  .nwu-latest-list a { color: #1f2937; text-decoration: none; display: block; }
+  .nwu-latest-list a:hover { text-decoration: underline; }
+  .nwu-latest-list .date { color: #9ca3af; font-size: 0.7rem; display: block; margin-top: 2px; }
+  .nwu-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .nwu-tag {
+    background: #f9fafb; border: 1px solid #e5e7eb; font-size: 0.72rem;
+    padding: 2px 6px; border-radius: 2px; color: #4b5563;
+  }
+</style>
