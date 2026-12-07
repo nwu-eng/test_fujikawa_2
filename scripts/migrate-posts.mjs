@@ -9,7 +9,7 @@
 // microCMS の contents に次のフィールドを用意してください:
 //   category(セレクト: 新着情報/メディア掲載/学会参加報告/企業連携/イベント情報/入試関連情報/特集),
 //   thumbnailUrl(テキスト), legacyUrl(テキスト)  ※ title, content, publishedAt は既存のものを使用
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -120,7 +120,10 @@ async function pushToMicroCMS(posts) {
 }
 
 try {
-  const posts = (await fetchAll()).map(toPost).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  // 既存の posts.json にある表示設定（wide: 幅広カード）は引き継ぐ
+  let prev = {};
+  try { prev = Object.fromEntries(JSON.parse(readFileSync(out, "utf8")).map((p) => [p.id, p])); } catch {}
+  const posts = (await fetchAll()).map(toPost).map((p) => (prev[p.id]?.wide ? { ...p, wide: true } : p)).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const counts = posts.reduce((m, p) => ((m[p.category] = (m[p.category] ?? 0) + 1), m), {});
   console.log(`変換: ${posts.length} 件`, counts);
   if (!dry) { writeFileSync(out, JSON.stringify(posts, null, 2)); console.log(`保存: ${out}`); }

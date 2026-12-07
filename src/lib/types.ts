@@ -5,6 +5,7 @@ export type Post = {
   publishedAt: string; // ISO 8601
   thumbnail?: { url: string } | null;
   content?: string; // HTML（本文）
+  wide?: boolean; // トップの一覧で幅広(2列分)に表示するカード
   legacyUrl?: string; // 旧サイト(WordPress)の記事URL。本文が未移行のとき「元の記事」へのリンクに使う
 };
 

@@ -1,34 +1,48 @@
 ---
 import { navItems, sortMenu, logoUrl } from "../data/nav";
+import { assetUrl } from "../lib/assets";
 const { current = "/" } = Astro.props;
 const isCurrent = (href: string) => href.startsWith("/") && href === current;
 ---
 
 <nav class="nwu-left" aria-label="メインメニュー">
-  <a href="/" class="nwu-logo"><img src={logoUrl} alt="奈良女子大学 工学部" /></a>
-  <ul class="nwu-menu">
-    {
-      navItems.map((item) => (
-        <li class:list={[{ current: isCurrent(item.href) }]}>
-          <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
-            {item.label}
-            {item.external && <span class="ext" aria-hidden="true">↗</span>}
-          </a>
-          {item.children && item.children.length > 0 && (
-            <ul class="sub">
-              {item.children.map((c) => (
-                <li><a href={c.href}>{c.label}</a></li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))
-    }
-  </ul>
+  <a href="/" class="nwu-logo"><img src={assetUrl(logoUrl)} alt="奈良女子大学 工学部" /></a>
+
   <details class="nwu-sort">
     <summary>コンテンツ並べかえ</summary>
     <ul>
       {sortMenu.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
     </ul>
   </details>
+
+  <ul class="nwu-menu">
+    {
+      navItems.map((item) =>
+        item.children && item.children.length > 0 ? (
+          <li class="has-sub">
+            <details open={item.children.some((c) => isCurrent(c.href))}>
+              <summary>{item.label}</summary>
+              <ul class="sub">
+                {item.children.map((c) => (
+                  <li>
+                    <a href={c.href} aria-current={isCurrent(c.href) ? "page" : undefined}>
+                      {c.label}
+                      {c.external && <span class="ext" aria-hidden="true">↗</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ) : (
+          <li class:list={[{ current: isCurrent(item.href) }]}>
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+              {item.external && <span class="ext" aria-hidden="true">↗</span>}
+            </a>
+          </li>
+        ),
+      )
+    }
+  </ul>
 </nav>

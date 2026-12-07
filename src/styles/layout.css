@@ -1,45 +1,89 @@
-.nwu-wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr) 260px; gap: 24px; max-width: 1500px; margin: 0 auto; padding: 16px; }
-.nwu-left { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding-top: 8px; }
-.nwu-logo img { display: block; width: 100%; margin-bottom: 16px; }
+/* ===== 3カラムの骨格 ===== */
+.nwu-wrap {
+  display: grid; grid-template-columns: 242px minmax(0, 1fr) 257px; gap: 0;
+  max-width: 1920px; margin: 0 auto; padding: 0; position: relative;
+}
+.nwu-left { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 60px 30px 40px 15px; border-right: 1px solid var(--line); margin: 33px 0; }
+.nwu-main { min-width: 0; padding: 40px 60px 56px 80px; }
+.nwu-right { padding: 40px 33px 56px 42px; border-left: 1px solid var(--line); margin: 33px 0; }
+
+/* 左上の縦タブ（画面の角に固定位置） */
+.nwu-tab {
+  position: absolute; top: 0; left: 0; z-index: 5;
+  writing-mode: vertical-rl; background: var(--tab); color: #fff;
+  padding: 9px 8px; font-size: 13px; font-weight: 400; letter-spacing: .08em; line-height: 1;
+}
+
+/* ===== 左メニュー ===== */
+/* ロゴ画像は「白地で、文字の部分だけが透明に抜けた」画像。抜けた所から後ろの色が見える。
+   後ろ（.nwu-logo の背景）を黒にして「黒文字・白地」にしている。文字色を変えたいときは background の色を変える */
+.nwu-logo { display: block; margin-bottom: 28px; background: #000; transition: background .2s; }
+.nwu-logo:hover { background: var(--tab); }
+.nwu-logo img { display: block; width: 100%; }
 .nwu-menu, .nwu-menu ul, .nwu-sort ul, .side-list, .chips { list-style: none; margin: 0; padding: 0; }
-.nwu-menu > li > a { display: block; padding: 8px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
-.nwu-menu > li.current > a, .nwu-menu a:hover { color: var(--green); }
-.nwu-menu .sub a { display: block; padding: 4px 4px 4px 16px; font-size: 14px; color: var(--muted); text-decoration: none; }
-.nwu-menu .ext { font-size: 12px; margin-left: 4px; color: var(--muted); }
-.nwu-sort { margin-top: 16px; }
-.nwu-sort summary { cursor: pointer; font-weight: 600; padding: 8px 4px; border: 1px solid var(--line); }
-.nwu-sort a { display: block; padding: 4px 8px; font-size: 14px; text-decoration: none; color: var(--ink); }
+.nwu-sort { margin: 0 0 36px 0; position: relative; }
+.nwu-sort summary {
+  cursor: pointer; text-align: center; font-size: 15px; line-height: 1.4; letter-spacing: .08em; white-space: nowrap; padding: 2px 24px 2px 6px;
+  border: 2px solid var(--green); border-radius: 2px; background: #fff; position: relative;
+}
+.nwu-sort[open] ul { position: absolute; left: 0; right: 0; z-index: 10; background: #fff; border: 2px solid var(--green); border-top: 0; padding: 6px 0; }
+.nwu-sort a { display: block; padding: 5px 12px; font-size: .95rem; text-decoration: none; color: var(--ink); text-align: left; }
+.nwu-sort a:hover, .nwu-menu a:hover { color: var(--green); }
+.nwu-menu { text-align: right; }
+.nwu-menu > li { margin: 0; }
+.nwu-menu > li > a, .nwu-menu summary { display: block; padding: 13px 0; font-size: 15px; line-height: 1.4; letter-spacing: .08em; color: var(--ink); text-decoration: none; }
+.nwu-menu > li.current > a { color: var(--green); }
+/* 開閉できる項目の ▾ */
+.nwu-sort summary, .nwu-menu summary { list-style: none; cursor: pointer; }
+.nwu-sort summary::-webkit-details-marker, .nwu-menu summary::-webkit-details-marker { display: none; }
+.nwu-sort summary::after, .nwu-menu summary::after { content: ""; display: inline-block; margin-left: .5em; border: .32em solid transparent; border-top-color: currentColor; border-bottom-width: 0; vertical-align: middle; }
+.nwu-sort summary::after { position: absolute; right: 10px; top: 50%; margin-top: -2px; }
+.nwu-menu details[open] > summary::after { transform: rotate(180deg); }
+.nwu-menu .sub { padding: 0 0 8px; }
+.nwu-menu .sub a { display: block; padding: 6px 0; font-size: 14px; letter-spacing: .06em; color: var(--muted); text-decoration: none; }
+.nwu-menu .ext { font-size: .8em; margin-left: .3em; color: var(--muted); }
 
-.nwu-main { position: relative; min-width: 0; padding-top: 8px; }
-.nwu-tab { writing-mode: vertical-rl; background: var(--green); color: #fff; padding: 12px 6px; font-weight: 700; letter-spacing: .1em; position: absolute; top: 0; left: -24px; }
-
-.nwu-right section { margin-bottom: 24px; }
-.nwu-right h2 { font-size: 15px; margin: 0 0 8px; padding: 4px 8px; background: #f3f3f3; border-left: 4px solid var(--green); }
-.side-list li { padding: 6px 0; border-bottom: 1px dotted var(--line); font-size: 14px; line-height: 1.5; }
-.side-list a { display: block; color: var(--ink); text-decoration: none; }
-.side-list time { color: var(--muted); font-size: 12px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips a { display: block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; text-decoration: none; color: var(--ink); }
-.nwu-search { display: flex; gap: 4px; margin-bottom: 20px; }
-.nwu-search input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid #bbb; }
-.nwu-search button { padding: 6px 10px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
+/* ===== 右サイドバー ===== */
+.nwu-right section { margin-bottom: 28px; }
+.nwu-search { display: flex; gap: 10px; margin-bottom: 32px; }
+.nwu-search input { flex: 1; min-width: 0; height: 47px; padding: 0 8px; border: 2px solid #ddd; border-radius: 0; font: inherit; }
+.nwu-search button { width: 68px; height: 47px; border: 0; background: var(--btn); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .nwu-search.big { max-width: 480px; }
+.nwu-right h2.both { display: flex; align-items: center; gap: .6em; font-size: 1.1rem; font-weight: 700; margin: 36px 0 12px; }
+.nwu-right h2.both::before, .nwu-right h2.both::after { content: ""; flex: 1; border-top: 1px solid currentColor; }
+.side-list li { padding: 0 0 22px; line-height: 1.35; }
+.side-list a { display: block; color: var(--ink); text-decoration: none; font-size: 16px; letter-spacing: .05em; }
+.side-list a:hover { color: var(--primary); }
+.side-list time { display: block; margin-top: 6px; color: #222; font-size: 15px; letter-spacing: .12em; }
+.side-btn { display: block; text-align: center; padding: 10px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; margin: 8px 0 32px; }
+.side-btn:hover { background: var(--ink); color: #fff; }
+.nwu-right .kw { font-size: 1.15rem; font-weight: 700; margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.chips a { color: var(--primary); text-decoration: none; font-size: .9rem; }
+.chips a:hover { text-decoration: underline; }
 .search-results { list-style: none; padding: 0; }
 .search-results li { padding: 8px 0; border-bottom: 1px dotted var(--line); }
 .search-results time { display: block; font-size: 12px; color: var(--muted); }
 
-/* 記事カード */
-.nwu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+/* ===== 記事カード（マソンリー） ===== */
+.nwu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 40px 27px; }
+@media (min-width: 700px) { .nwu-card[data-wide="true"] { grid-column: span 2; } }
+.nwu-grid.is-masonry { display: block; position: relative; }
+.nwu-grid.is-masonry .nwu-card { position: absolute; }
 .nwu-card a { display: block; color: var(--ink); text-decoration: none; }
-.nwu-card h3 { font-size: 14px; line-height: 1.5; margin: 8px 0 0; }
-.nwu-cat { display: inline-block; font-size: 12px; background: var(--green); color: #fff; padding: 0 8px; margin-bottom: 4px; }
-.nwu-card .thumb { position: relative; aspect-ratio: 500 / 257; background: #eee; overflow: hidden; }
-.nwu-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.nwu-card time { position: absolute; left: 0; bottom: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 0 6px; }
-.nwu-card a:hover h3 { text-decoration: underline; }
-.nwu-pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 32px 0; }
-.nwu-pager a, .nwu-pager span { padding: 4px 12px; border: 1px solid var(--line); text-decoration: none; }
-.nwu-pager span { background: var(--green); color: #fff; border-color: var(--green); }
+.nwu-cat { display: inline-block; font-size: 12px; line-height: 1.75; background: var(--label); color: #333; padding: 0 5px; margin-bottom: 7px; letter-spacing: .05em; }
+.nwu-card .thumb { position: relative; background: #f1f1f1; overflow: hidden; }
+.nwu-card .thumb img { display: block; width: 100%; height: auto; }
+.nwu-card .thumb .noimg { aspect-ratio: 500 / 257; }
+.nwu-card h3 { font-size: 14px; font-weight: 400; line-height: 1.4; margin: 8px 0 0; letter-spacing: .06em; }
+.nwu-card:hover h3 { color: var(--primary); }
+/* 日付は画像にマウスを乗せたときに表示（スマホでは常時表示） */
+.nwu-card time { position: absolute; inset: auto 0 0 0; padding: 6px 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; letter-spacing: .1em; opacity: 0; transition: opacity .2s; }
+.nwu-card a:hover time, .nwu-card a:focus-visible time { opacity: 1; }
+@media (hover: none) { .nwu-card time { opacity: 1; } }
+.nwu-pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 40px 0 0; }
+.nwu-pager a, .nwu-pager span { padding: 4px 14px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.nwu-pager span { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 /* 記事詳細 */
 .nwu-article .article-title { font-size: 1.6rem; line-height: 1.4; margin: 8px 0 16px; }
@@ -62,12 +106,19 @@
 .staff-card .fields { margin: 6px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.5; }
 .staff-card .links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
 
-@media (max-width: 1100px) {
-  .nwu-wrap { grid-template-columns: 200px minmax(0, 1fr); }
-  .nwu-right { grid-column: 1 / -1; }
+@media (max-width: 1200px) {
+  .nwu-wrap { grid-template-columns: 240px minmax(0, 1fr); padding: 0 16px 0 0; }
+  .nwu-right { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); margin: 0; padding: 32px 0; }
+  .nwu-main { padding: 40px 28px 40px; }
 }
-@media (max-width: 900px) {
-  .nwu-wrap { grid-template-columns: 1fr; padding: 12px; }
-  .nwu-left { position: static; max-height: none; }
-  .nwu-tab { position: static; writing-mode: horizontal-tb; display: inline-block; margin-bottom: 12px; padding: 4px 14px; }
+@media (max-width: 800px) {
+  .nwu-wrap { grid-template-columns: 1fr; padding: 0 16px 0 16px; }
+  .nwu-left { position: static; max-height: none; border-right: 0; padding: 56px 0 8px; margin: 0; }
+  .nwu-tab { left: 0; }
+  .nwu-logo img { max-width: 320px; }
+  .nwu-menu { text-align: left; }
+  .nwu-menu > li > a, .nwu-menu summary { padding: 10px 0; }
+  .nwu-sort { margin-left: 0; }
+  .nwu-main { padding: 24px 0; }
+  .nwu-right { padding: 24px 0 40px; }
 }

@@ -12,6 +12,7 @@
  * ターミナルに警告を出します。contents の取得失敗だけは、古いデータを公開しないようエラーにします。
  */
 import { cmsEnabled, getClient } from "./microcms";
+import { assetUrl, rewriteAssets } from "./assets";
 import { seedPosts, seedPageMeta, seedPageHtml, seedStaff, seedSidebar } from "./seed";
 import { STAFF_GROUPS } from "../data/staff-groups";
 import type { Page, Post, Sidebar, SideLink, StaffGroup, StaffMember } from "./types";
@@ -81,17 +82,23 @@ function normalizePost(raw: any): Post {
     title: raw.title,
     category: (typeof c === "string" ? c : c?.name) || "新着情報",
     publishedAt: raw.publishedAt ?? raw.createdAt,
-    thumbnail: thumb ? { url: thumb } : null,
-    content: raw.content ?? "",
+    thumbnail: thumb ? { url: assetUrl(thumb) } : null,
+    content: rewriteAssets(raw.content ?? ""),
+    wide: raw.wide === true,
     legacyUrl: raw.legacyUrl || undefined,
   };
 }
+const fixPostAssets = (p: Post): Post => ({
+  ...p,
+  thumbnail: p.thumbnail ? { url: assetUrl(p.thumbnail.url) } : p.thumbnail,
+  content: p.content ? rewriteAssets(p.content) : p.content,
+});
 const byDateDesc = (a: Post, b: Post) => b.publishedAt.localeCompare(a.publishedAt);
 
 /** 記事一覧（新しい順・全件） */
 export function getPosts(): Promise<Post[]> {
   return memo("posts", async () => {
-    if (!cmsEnabled) return [...seedPosts].sort(byDateDesc);
+    if (!cmsEnabled) return seedPosts.map(fixPostAssets).sort(byDateDesc);
     return (await getAll(ENDPOINT.posts, { orders: "-publishedAt" })).map(normalizePost).sort(byDateDesc);
   });
 }
@@ -112,7 +119,7 @@ export function getPageSlugs(): Promise<string[]> {
 export async function getPage(slug: string): Promise<Page | undefined> {
   const seed = seedPageMeta.find((p) => p.slug === slug);
   const fromSeed = (): Page | undefined =>
-    seed ? { ...seed, content: seedPageHtml(slug) } : undefined;
+    seed ? { ...seed, content: rewriteAssets(seedPageHtml(slug)) } : undefined;
   return withFallback<Page | undefined>(
     `pages/${slug}`,
     async () => {
@@ -122,7 +129,7 @@ export async function getPage(slug: string): Promise<Page | undefined> {
         title: r.title,
         tab: r.tab || r.title,
         description: r.description ?? "",
-        content: r.content ?? "",
+        content: rewriteAssets(r.content ?? ""),
       };
     },
     fromSeed,
@@ -138,7 +145,7 @@ function normalizeStaff(raw: any): StaffMember {
     name: raw.name,
     nameEn: raw.nameEn ?? "",
     fields: lines(raw.fields),
-    photoUrl: pickUrl(raw.photo) || raw.photoUrl || "",
+    photoUrl: assetUrl(pickUrl(raw.photo) || raw.photoUrl || ""),
     // 「ラベル｜URL」を1行ずつ
     links: lines(raw.links).flatMap((l) => {
       const [label, ...rest] = l.split("｜");
@@ -169,7 +176,7 @@ export function getStaffGroups(): Promise<StaffGroup[]> {
         if (rows.length === 0) throw new Error("エントリーがありません");
         return toGroups(rows.map(normalizeStaff));
       },
-      () => toGroups(seedStaff),
+      () => toGroups(seedStaff.map((m) => ({ ...m, photoUrl: assetUrl(m.photoUrl) }))),
     ),
   );
 }
@@ -193,7 +200,7 @@ export function getSidebar(): Promise<Sidebar> {
 }
 
 // ---------- 一覧のページ送り ----------
-export const PAGE_SIZE = 50;
+export const PAGE_SIZE = 20; // 1ページの記事数。増やすとページ数が減ります
 export function paginate(posts: Post[], page: number) {
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
   return { items: posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, totalPages };

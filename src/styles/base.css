@@ -1,13 +1,26 @@
 :root {
-  --green: #2e8b57;
-  --ink: #222;
+  /* 英数字は Jost（丸みのある幾何学的な書体）、日本語は Mac 標準の Hiragino（細め）→ Noto Sans JP の順。
+     変えるときはここだけ（Jost の読み込みは BaseLayout.astro） */
+  --font-sans: "Jost", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  --tracking: 0.03em;
+  --ink: #000;
   --muted: #666;
-  --line: #ddd;
+  --line: #666;
+  --green: #35743f;
+  --tab: #212d83;
+  --btn: #33373c;
+  --label: #eee;
   --primary: #337ab7;
   --vk-color-primary: #337ab7;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: #fff; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif; line-height: 1.8; font-size: 16px; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font-family: var(--font-sans); font-weight: 400; font-size: 16px;
+  line-height: 1.8; letter-spacing: var(--tracking);
+  font-feature-settings: "palt" 0;
+}
 img { max-width: 100%; height: auto; }
 a { color: var(--primary); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
