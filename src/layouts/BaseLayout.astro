@@ -1,0 +1,41 @@
+---
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/wp-content.css";
+import LeftNav from "../components/LeftNav.astro";
+import RightSidebar from "../components/RightSidebar.astro";
+import { getSidebar } from "../lib/cms";
+
+interface Props {
+  title?: string;
+  tab?: string;
+  description?: string;
+  h1?: string;
+}
+const { title, tab, description = "奈良女子大学工学部の公式サイトです。", h1 } = Astro.props;
+const siteName = "奈良女子大学 工学部";
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const sidebar = await getSidebar();
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <div class="nwu-wrap">
+      <LeftNav current={Astro.url.pathname} />
+      <main class="nwu-main" id="main">
+        {tab && <div class="nwu-tab">{tab}</div>}
+        <h1 class="sr-only">{h1 ?? title ?? siteName}</h1>
+        <slot />
+      </main>
+      <RightSidebar data={sidebar} />
+    </div>
+  </body>
+</html>

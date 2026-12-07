@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPage, getPageSlugs } from "../lib/cms";
+
+export async function getStaticPaths() {
+  const slugs = (await getPageSlugs()).filter((s) => !["staff", "search", "page", "posts"].includes(s));
+  const out = [];
+  for (const slug of slugs) {
+    const page = await getPage(slug);
+    if (page) out.push({ params: { slug }, props: { page } });
+  }
+  return out;
+}
+const { page } = Astro.props;
+---
+
+<BaseLayout title={page.title} tab={page.tab} description={page.description}>
+  <div class="wp-content" set:html={page.content} />
+</BaseLayout>

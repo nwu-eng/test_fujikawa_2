@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="検索" tab="検索">
+  <form action="/search/" method="get" class="nwu-search big" role="search">
+    <input id="q" type="search" name="q" placeholder="キーワード" aria-label="キーワード" />
+    <button type="submit">検索</button>
+  </form>
+  <p id="status" class="search-status"></p>
+  <ul id="results" class="search-results"></ul>
+  <script>
+    const q = new URLSearchParams(location.search).get("q")?.trim() ?? "";
+    const input = document.getElementById("q") as HTMLInputElement;
+    const status = document.getElementById("status")!;
+    const list = document.getElementById("results")!;
+    input.value = q;
+    if (q) {
+      fetch("/search.json")
+        .then((r) => r.json())
+        .then((posts: { id: string; title: string; category: string; date: string }[]) => {
+          const needle = q.toLowerCase();
+          const hits = posts.filter((p) => (p.title + p.category).toLowerCase().includes(needle));
+          status.textContent = `「${q}」の検索結果: ${hits.length}件`;
+          for (const p of hits) {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = `/posts/${p.id}/`;
+            a.textContent = p.title;
+            const t = document.createElement("time");
+            t.textContent = `${p.date}　${p.category}`;
+            li.append(a, t);
+            list.append(li);
+          }
+        })
+        .catch(() => (status.textContent = "検索データを読み込めませんでした。"));
+    }
+  </script>
+</BaseLayout>

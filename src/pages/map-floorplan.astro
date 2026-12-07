@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import content from "../seed/pages/map-floorplan.html?raw";
+---
+
+<BaseLayout
+  title="H棟フロアと構内案内"
+  tab="H棟フロアと構内案内"
+  description="奈良女子大学工学部 WEBサイト内 – DMG MORI棟（工学系H棟）のフロアプランと、キャンパスマップです"
+>
+  <div class="wp-content" set:html={content} />
+</BaseLayout>

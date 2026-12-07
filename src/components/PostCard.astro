@@ -1,0 +1,17 @@
+---
+import { formatDate, imgSrc } from "../lib/cms";
+import type { Post } from "../lib/types";
+const { post } = Astro.props as { post: Post };
+const src = imgSrc(post.thumbnail?.url);
+---
+
+<article class="nwu-card">
+  <a href={`/posts/${post.id}/`}>
+    <span class="nwu-cat">{post.category}</span>
+    <div class="thumb">
+      {src ? <img src={src} alt="" loading="lazy" /> : <div class="noimg"></div>}
+      <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+    </div>
+    <h3>{post.title}</h3>
+  </a>
+</article>

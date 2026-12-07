@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import Pagination from "../components/Pagination.astro";
+import { getPosts, paginate } from "../lib/cms";
+const { items, page, totalPages } = paginate(await getPosts(), 1);
+---
+
+<BaseLayout tab="トップ" h1="奈良女子大学 工学部">
+  <div class="nwu-grid">{items.map((p) => <PostCard post={p} />)}</div>
+  <Pagination page={page} totalPages={totalPages} />
+</BaseLayout>

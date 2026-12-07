@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StaffGroup from "../components/StaffGroup.astro";
+import { getStaffGroups } from "../lib/cms";
+const groups = await getStaffGroups();
+---
+
+<BaseLayout title="教員紹介" tab="教員紹介" description="奈良女子大学工学部の教員一覧です。">
+  <nav class="staff-jump" aria-label="エリア">
+    {groups.map((g) => <a href={`#${g.key}`}>{g.label}</a>)}
+  </nav>
+  {groups.map((g) => <StaffGroup group={g} />)}
+</BaseLayout>

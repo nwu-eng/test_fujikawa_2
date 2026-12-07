@@ -1,0 +1,21 @@
+{
+  "name": "nwu-eng-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "seed": "node --env-file=.env scripts/seed-microcms.mjs",
+    "migrate:posts": "node --env-file-if-exists=.env scripts/migrate-posts.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.2",
+    "microcms-js-sdk": "^3.6.0"
+  }
+}

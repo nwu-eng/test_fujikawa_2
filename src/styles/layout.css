@@ -1,0 +1,73 @@
+.nwu-wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr) 260px; gap: 24px; max-width: 1500px; margin: 0 auto; padding: 16px; }
+.nwu-left { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding-top: 8px; }
+.nwu-logo img { display: block; width: 100%; margin-bottom: 16px; }
+.nwu-menu, .nwu-menu ul, .nwu-sort ul, .side-list, .chips { list-style: none; margin: 0; padding: 0; }
+.nwu-menu > li > a { display: block; padding: 8px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+.nwu-menu > li.current > a, .nwu-menu a:hover { color: var(--green); }
+.nwu-menu .sub a { display: block; padding: 4px 4px 4px 16px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.nwu-menu .ext { font-size: 12px; margin-left: 4px; color: var(--muted); }
+.nwu-sort { margin-top: 16px; }
+.nwu-sort summary { cursor: pointer; font-weight: 600; padding: 8px 4px; border: 1px solid var(--line); }
+.nwu-sort a { display: block; padding: 4px 8px; font-size: 14px; text-decoration: none; color: var(--ink); }
+
+.nwu-main { position: relative; min-width: 0; padding-top: 8px; }
+.nwu-tab { writing-mode: vertical-rl; background: var(--green); color: #fff; padding: 12px 6px; font-weight: 700; letter-spacing: .1em; position: absolute; top: 0; left: -24px; }
+
+.nwu-right section { margin-bottom: 24px; }
+.nwu-right h2 { font-size: 15px; margin: 0 0 8px; padding: 4px 8px; background: #f3f3f3; border-left: 4px solid var(--green); }
+.side-list li { padding: 6px 0; border-bottom: 1px dotted var(--line); font-size: 14px; line-height: 1.5; }
+.side-list a { display: block; color: var(--ink); text-decoration: none; }
+.side-list time { color: var(--muted); font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips a { display: block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; text-decoration: none; color: var(--ink); }
+.nwu-search { display: flex; gap: 4px; margin-bottom: 20px; }
+.nwu-search input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid #bbb; }
+.nwu-search button { padding: 6px 10px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
+.nwu-search.big { max-width: 480px; }
+.search-results { list-style: none; padding: 0; }
+.search-results li { padding: 8px 0; border-bottom: 1px dotted var(--line); }
+.search-results time { display: block; font-size: 12px; color: var(--muted); }
+
+/* 記事カード */
+.nwu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.nwu-card a { display: block; color: var(--ink); text-decoration: none; }
+.nwu-card h3 { font-size: 14px; line-height: 1.5; margin: 8px 0 0; }
+.nwu-cat { display: inline-block; font-size: 12px; background: var(--green); color: #fff; padding: 0 8px; margin-bottom: 4px; }
+.nwu-card .thumb { position: relative; aspect-ratio: 500 / 257; background: #eee; overflow: hidden; }
+.nwu-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nwu-card time { position: absolute; left: 0; bottom: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 0 6px; }
+.nwu-card a:hover h3 { text-decoration: underline; }
+.nwu-pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 32px 0; }
+.nwu-pager a, .nwu-pager span { padding: 4px 12px; border: 1px solid var(--line); text-decoration: none; }
+.nwu-pager span { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* 記事詳細 */
+.nwu-article .article-title { font-size: 1.6rem; line-height: 1.4; margin: 8px 0 16px; }
+.nwu-article .meta time { color: var(--muted); font-size: 14px; margin-left: 8px; }
+.nwu-article .legacy { padding: 16px; background: #f7f7f7; }
+.nwu-article .back { margin-top: 32px; }
+
+/* スタッフ */
+.staff-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.staff-jump a { padding: 4px 12px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 14px; }
+.staff-group { margin-bottom: 40px; }
+.staff-group > h2 { color: #fff; background: var(--g); padding: 6px 14px; font-size: 1.2rem; margin: 0 0 16px; }
+.staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.staff-card { display: flex; gap: 12px; border: 1px solid var(--line); padding: 12px; }
+.staff-card img { width: 96px; height: 120px; object-fit: cover; flex: none; background: #eee; }
+.staff-card p { margin: 0; }
+.staff-card .role { font-size: 12px; color: var(--muted); }
+.staff-card .name { font-weight: 700; font-size: 1.05rem; }
+.staff-card .en { font-size: 12px; color: var(--muted); }
+.staff-card .fields { margin: 6px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.5; }
+.staff-card .links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+
+@media (max-width: 1100px) {
+  .nwu-wrap { grid-template-columns: 200px minmax(0, 1fr); }
+  .nwu-right { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .nwu-wrap { grid-template-columns: 1fr; padding: 12px; }
+  .nwu-left { position: static; max-height: none; }
+  .nwu-tab { position: static; writing-mode: horizontal-tb; display: inline-block; margin-bottom: 12px; padding: 4px 14px; }
+}

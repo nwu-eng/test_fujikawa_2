@@ -1,0 +1,36 @@
+---
+import type { Sidebar } from "../lib/types";
+const { data } = Astro.props as { data: Sidebar };
+---
+
+<aside class="nwu-right" aria-label="サイドバー">
+  <form action="/search/" method="get" class="nwu-search" role="search">
+    <input type="search" name="q" placeholder="キーワード検索" aria-label="キーワード検索" />
+    <button type="submit">検索</button>
+  </form>
+
+  <section>
+    <h2>新着情報</h2>
+    <ul class="side-list">
+      {data.latest.map((l) => <li><a href={l.url}>{l.title}</a><time>{l.date}</time></li>)}
+    </ul>
+  </section>
+
+  {data.admission.length > 0 && (
+    <section>
+      <h2>入試関連情報</h2>
+      <ul class="side-list">
+        {data.admission.map((l) => <li><a href={l.url}>{l.title}</a><time>{l.date}</time></li>)}
+      </ul>
+    </section>
+  )}
+
+  {data.tags.length > 0 && (
+    <section>
+      <h2>#キーワード</h2>
+      <ul class="chips">
+        {data.tags.map((t) => <li><a href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a></li>)}
+      </ul>
+    </section>
+  )}
+</aside>

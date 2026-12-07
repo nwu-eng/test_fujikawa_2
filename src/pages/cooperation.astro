@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import content from "../seed/pages/cooperation.html?raw";
+---
+
+<BaseLayout
+  title="企業・地域連携"
+  tab="企業・地域連携"
+  description="企業や研究所とのコラボ講義、包括連携にもとづく教育支援・講師派遣、授業協力など、奈良女子大学工学部の企業・地域連携の紹介です。"
+>
+  <div class="wp-content" set:html={content} />
+</BaseLayout>

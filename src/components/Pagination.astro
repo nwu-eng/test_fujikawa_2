@@ -1,0 +1,15 @@
+---
+const { page, totalPages } = Astro.props as { page: number; totalPages: number };
+const href = (n: number) => (n === 1 ? "/" : `/page/${n}/`);
+const hasPrev = page > 1;
+const hasNext = page < totalPages;
+const nums = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+{totalPages !== 1 && (
+  <nav class="nwu-pager" aria-label="ページ送り">
+    {hasPrev && <a href={href(page - 1)} rel="prev">‹ 前へ</a>}
+    {nums.map((n) => (n === page ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>))}
+    {hasNext && <a href={href(page + 1)} rel="next">次へ ›</a>}
+  </nav>
+)}

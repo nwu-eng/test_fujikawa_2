@@ -1,0 +1,600 @@
+{
+  "groups": [
+    {
+      "key": "biomed",
+      "color": "#83711f",
+      "label": "生体医工学エリア"
+    },
+    {
+      "key": "info",
+      "label": "情報エリア",
+      "color": "#26788e"
+    },
+    {
+      "key": "env",
+      "label": "人間環境エリア",
+      "color": "#872718"
+    },
+    {
+      "key": "material",
+      "label": "材料工学エリア",
+      "color": "#2d1799"
+    },
+    {
+      "key": "guest",
+      "label": "客員教授",
+      "color": "#333"
+    },
+    {
+      "key": "guest-sony",
+      "label": "ソニー連携教育共同研究所",
+      "color": "#333"
+    },
+    {
+      "key": "tokunin",
+      "label": "特任教員",
+      "color": "#333"
+    }
+  ],
+  "people": [
+    {
+      "group": "biomed",
+      "role": "教授",
+      "name": "芝﨑 学",
+      "nameEn": "SHIBASAKI Manabu",
+      "fields": [
+        "生理学",
+        "運動学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2022/07/profile-s-v2.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/awdq5r6_F5I"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.27de17ff42cebeb6520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/medbio-eng/"
+        }
+      ]
+    },
+    {
+      "group": "biomed",
+      "role": "教授",
+      "name": "中田 大貴",
+      "nameEn": "NAKATA Hiroki",
+      "fields": [
+        "認知神経科学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2022/07/profile-5-v3.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/dIp3J5hg0fo"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.60d7a86906dbd021520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/medbio-eng/"
+        }
+      ]
+    },
+    {
+      "group": "biomed",
+      "role": "専任講師",
+      "name": "大高 千明",
+      "nameEn": "OHTAKA Chiaki",
+      "fields": [
+        "生体力学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2022/08/teachers-ohtaka1.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/n_jhuM7Ngrk"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.6761c2869e350521520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/medbio-eng/"
+        }
+      ]
+    },
+    {
+      "group": "info",
+      "role": "教授",
+      "name": "才脇 直樹",
+      "nameEn": "SAIWAKI Naoki",
+      "fields": [
+        "ヒューマンインタフェース",
+        "人間情報学",
+        "音楽情報処理"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/saewaki.jpg",
+      "links": [
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.992fb263eeada85c520e17560c007669.html"
+        }
+      ]
+    },
+    {
+      "group": "info",
+      "role": "教授",
+      "name": "吉田 哲也",
+      "nameEn": "YOSHIDA Tetsuya",
+      "fields": [
+        "機械学習",
+        "データサイエンス"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-13.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/xTTOK-zbfcA"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.98709cdc518d4539520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/yoshida/"
+        }
+      ]
+    },
+    {
+      "group": "info",
+      "role": "准教授",
+      "name": "佐藤 克成",
+      "nameEn": "SATO Katsunari",
+      "fields": [
+        "システム情報学触感",
+        "触感情報学"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-4-1.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/ltnk5ZKLEvI"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.1d1b04adddb07bed520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/satolab/"
+        }
+      ]
+    },
+    {
+      "group": "info",
+      "role": "専任講師",
+      "name": "安在 絵美",
+      "nameEn": "ANZAI Emi",
+      "fields": [
+        "人間情報学",
+        "福祉工学"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-7.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/npW5F91ciFQ"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.1dade957669dd821520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/anzai/"
+        }
+      ]
+    },
+    {
+      "group": "env",
+      "role": "教授",
+      "name": "久保 博子",
+      "nameEn": "KUBO Hiroko",
+      "fields": [
+        "人間工学",
+        "建築環境工学"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-9-1.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/nyuHPFF5hqg"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.486ea8776eff6a80520e17560c007669.html"
+        }
+      ]
+    },
+    {
+      "group": "env",
+      "role": "教授",
+      "name": "佐々 尚美",
+      "nameEn": "SASSA Naomi",
+      "fields": [
+        "人間工学",
+        "建築環境工学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/05/teachers-prof-sasa.jpg",
+      "links": [
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/search/detail.html?systemId=15c0e8198f1f33ce520e17560c007669&lang=ja&st=researcher"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/sassa/"
+        }
+      ]
+    },
+    {
+      "group": "env",
+      "role": "教授",
+      "name": "長田 直之",
+      "nameEn": "NAGATA Naoyuki",
+      "fields": [
+        "建築設計"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/04/teachers-prof-nagata-1.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/QlxDfrBkOUE"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.f6987eeeafd0ab5e520e17560c007669.html"
+        }
+      ]
+    },
+    {
+      "group": "env",
+      "role": "教授",
+      "name": "長谷 圭城",
+      "nameEn": "NAGATANI Tamaki",
+      "fields": [
+        "造形美術",
+        "造形教育"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-3-1.jpg",
+      "links": [
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.edc6ed4ca4a8d42e520e17560c007669.html"
+        }
+      ]
+    },
+    {
+      "group": "env",
+      "role": "特任教授",
+      "name": "藤田 盟児",
+      "nameEn": "FUJITA Meiji",
+      "fields": [
+        "建築芸術学",
+        "保存再生",
+        "都市史",
+        "建築史"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-10-1.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/Zwg8SQx8Ws8"
+        }
+      ]
+    },
+    {
+      "group": "material",
+      "role": "教授",
+      "name": "黒子 弘道",
+      "nameEn": "KUROSU Hiromichi",
+      "fields": [
+        "高分子構造",
+        "固体核磁気共鳴法"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2022/01/profile-11.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/bQcyqMvfxZo"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.4c01c5e63b3ad78f520e17560c007669.html"
+        }
+      ]
+    },
+    {
+      "group": "material",
+      "role": "教授",
+      "name": "三方 裕司",
+      "nameEn": "MIKATA Yuji",
+      "fields": [
+        "生物無機化学",
+        "生物有機化学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/05/teachers-prof-mikataB3.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/yNehhkLBiT4"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.ff628f160b6b54e0520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/mikata/"
+        }
+      ]
+    },
+    {
+      "group": "material",
+      "role": "准教授",
+      "name": "大背戸 豊",
+      "nameEn": "OHSEDO Yutaka",
+      "fields": [
+        "有機機能材料",
+        "高分子材料"
+      ],
+      "photoUrl": "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/uploads/2022/01/profile-8.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/vFOmRNQ_tto"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.7c3c29f99e611b94520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/ohsedo/"
+        }
+      ]
+    },
+    {
+      "group": "material",
+      "role": "准教授",
+      "name": "山本 健太郎",
+      "nameEn": "YAMAMOTO Kentaro",
+      "fields": [
+        "無機材料化学",
+        "電気化学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2022/04/teachers-prof-yamamoto7.jpg",
+      "links": [
+        {
+          "label": "研究動画紹介",
+          "url": "https://youtu.be/bg8TWa_1jyI"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.6ec009debdfe559c520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/yamamoto/index.html"
+        },
+        {
+          "label": "twitter",
+          "url": "https://twitter.com/K_Yamamoto_Lab"
+        }
+      ]
+    },
+    {
+      "group": "material",
+      "role": "助教",
+      "name": "庄司 淳",
+      "nameEn": "SHOJI Sunao",
+      "fields": [
+        "有機化学",
+        "超分子化学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/04/prof-23-00.jpg",
+      "links": [
+        {
+          "label": "研究紹介動画",
+          "url": "https://youtu.be/ZjwUYkYylck"
+        },
+        {
+          "label": "研究者総覧",
+          "url": "https://koto10.nara-wu.ac.jp/profile/ja.c61564becd1bf9e6520e17560c007669.html"
+        },
+        {
+          "label": "研究室HP",
+          "url": "https://eng.nara-wu.ac.jp/shoji/"
+        }
+      ]
+    },
+    {
+      "group": "guest",
+      "role": "客員教授",
+      "name": "秋山 咲恵",
+      "nameEn": "AKIYAMA Sakie",
+      "fields": [
+        "起業論"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/03/prof-g-2.jpg",
+      "links": []
+    },
+    {
+      "group": "guest",
+      "role": "客員教授",
+      "name": "岡林 明伸",
+      "nameEn": "OKABAYASHI Akinobu",
+      "fields": [
+        "住友重機械工業株式会社"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2026/05/teachers-sumitomo1-1.jpg",
+      "links": []
+    },
+    {
+      "group": "guest",
+      "role": "客員教授",
+      "name": "石黒 浩",
+      "nameEn": "ISHIGURO Hiroshi",
+      "fields": [
+        "知能ロボット",
+        "ヒューマンインターフェース演習"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/03/profile-g-4.jpg",
+      "links": []
+    },
+    {
+      "group": "guest",
+      "role": "客員教授",
+      "name": "国本 利文",
+      "nameEn": "KUNIMOTO Toshifumi",
+      "fields": [
+        "技術史"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/03/profile-g-3.jpg",
+      "links": []
+    },
+    {
+      "group": "guest-sony",
+      "role": "客員教授",
+      "name": "前田 毅",
+      "nameEn": "MAEDA Takeshi",
+      "fields": [
+        "ソニー株式会社"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/06/teachers-prof-sony_maeda.jpg",
+      "links": []
+    },
+    {
+      "group": "guest-sony",
+      "role": "客員教授",
+      "name": "浅田 宏平",
+      "nameEn": "ASADA Kohei",
+      "fields": [
+        "ソニー株式会社"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/06/teachers-prof-sony_asada1.jpg",
+      "links": []
+    },
+    {
+      "group": "guest-sony",
+      "role": "客員教授",
+      "name": "住岡 徹次",
+      "nameEn": "SUMIOKA Tetsuji",
+      "fields": [
+        "ソニーセミコンダクタソリューションズ株式会社"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/04/teachers-prof-sumioka.jpg",
+      "links": []
+    },
+    {
+      "group": "guest-sony",
+      "role": "客員教授",
+      "name": "稲田 徹悟",
+      "nameEn": "INADA Tetsugo",
+      "fields": [
+        "株式会社ソニー・インタラクティブエンタテインメント"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/02/teachers-prof-sony4-2.jpg",
+      "links": []
+    },
+    {
+      "group": "guest-sony",
+      "role": "特任助教",
+      "name": "楉 春華",
+      "nameEn": "SUMOTO Haruka",
+      "fields": [
+        "人文情報学・離散最適化"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/11/teachers-prof-sony_sumoto6.jpg",
+      "links": []
+    },
+    {
+      "group": "tokunin",
+      "role": "特任教授",
+      "name": "小副川 博通",
+      "nameEn": "OSOEGAWA Hiromichi",
+      "fields": [
+        "事業開発",
+        "プロデュース"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2023/03/profile-g-5.jpg",
+      "links": []
+    },
+    {
+      "group": "tokunin",
+      "role": "特任准教授",
+      "name": "山本 義充",
+      "nameEn": "YAMAMOTO Yoshimitsu",
+      "fields": [
+        "イノベーション・マネジメント",
+        "クリティカル・シンキング"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2024/05/teachers-guest-yamamoto.jpg",
+      "links": []
+    },
+    {
+      "group": "tokunin",
+      "role": "特任准教授",
+      "name": "川口 慎二",
+      "nameEn": "KAWAGUCHI Shinji",
+      "fields": [
+        "微分積分線形",
+        "線形代数",
+        "確率・統計"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2022/04/prof-kawaguchi.jpg",
+      "links": []
+    },
+    {
+      "group": "tokunin",
+      "role": "住友電工グループ寄附講座 特任准教授",
+      "name": "ライラ カセム",
+      "nameEn": "Laila CASSIM",
+      "fields": [
+        "デザイナー・アートディレクター"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/10/teachers-prof-lailaT2.jpg",
+      "links": []
+    },
+    {
+      "group": "tokunin",
+      "role": "住友電工グループ寄附講座 特任助教",
+      "name": "伊藤 佳乃子",
+      "nameEn": "ITO Kanoko",
+      "fields": [
+        "建築環境工学"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/11/teachers-prof-itoh2.jpg",
+      "links": []
+    },
+    {
+      "group": "tokunin",
+      "role": "特任准教授",
+      "name": "アン・ジュン",
+      "nameEn": "AHN Jun",
+      "fields": [
+        "アーティスト"
+      ],
+      "photoUrl": "https://eng.nara-wu.ac.jp/wp-content/uploads/2025/10/teachers-prof-AnT2.jpg",
+      "links": []
+    }
+  ]
+}

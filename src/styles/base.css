@@ -1,0 +1,13 @@
+:root {
+  --green: #2e8b57;
+  --ink: #222;
+  --muted: #666;
+  --line: #ddd;
+  --primary: #337ab7;
+  --vk-color-primary: #337ab7;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif; line-height: 1.8; font-size: 16px; }
+img { max-width: 100%; height: auto; }
+a { color: var(--primary); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

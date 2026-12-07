@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPosts, formatDate } from "../../lib/cms";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+
+<BaseLayout title={post.title} tab={post.category}>
+  <article class="nwu-article">
+    <p class="meta"><span class="nwu-cat">{post.category}</span> <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time></p>
+    <h2 class="article-title">{post.title}</h2>
+    {post.content
+      ? <div class="wp-content" set:html={post.content} />
+      : post.legacyUrl && <p class="legacy">この記事の本文は旧サイトで公開しています。<a href={post.legacyUrl}>元の記事を見る →</a></p>}
+    <p class="back"><a href="/">← トップへ戻る</a></p>
+  </article>
+</BaseLayout>

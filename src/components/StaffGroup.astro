@@ -1,0 +1,24 @@
+---
+import type { StaffGroup } from "../lib/types";
+const { group } = Astro.props as { group: StaffGroup };
+---
+
+<section class="staff-group" id={group.key} style={`--g:${group.color}`}>
+  <h2>{group.label}</h2>
+  <div class="staff-grid">
+    {group.members.map((m) => (
+      <div class="staff-card">
+        {m.photoUrl && <img src={m.photoUrl} alt={m.name} loading="lazy" />}
+        <div class="body">
+          {m.role && <p class="role">{m.role}</p>}
+          <p class="name">{m.name}</p>
+          {m.nameEn && <p class="en">{m.nameEn}</p>}
+          {m.fields.length > 0 && <ul class="fields">{m.fields.map((f) => <li>{f}</li>)}</ul>}
+          {m.links.length > 0 && (
+            <p class="links">{m.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
