@@ -106,13 +106,23 @@ async function pushToMicroCMS(posts) {
       title: p.title, content: p.content, publishedAt: p.publishedAt,
       category: [p.category], thumbnailUrl: p.thumbnail?.url ?? "", legacyUrl: p.legacyUrl,
     };
-    // コンテンツIDを指定して作成（既にあれば上書き）。PUT は「指定IDで作成/置換」なので再実行しても重複しない
-    const res = await fetch(`https://${domain}.microcms.io/api/v1/contents/${p.id}`, {
-      method: "PUT",
-      headers: { "X-MICROCMS-API-KEY": key, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error(`PUT contents/${p.id} → ${res.status} ${await res.text()}`);
+    // コンテンツIDを指定して作成（PUT）。すでに同じIDがあれば更新（PATCH）に切り替える。再実行しても重複しない
+    const headers = { "X-MICROCMS-API-KEY": key, "Content-Type": "application/json" };
+    const url = `https://${domain}.microcms.io/api/v1/contents/${p.id}`;
+    const send = async (method) => {
+      for (let attempt = 0; ; attempt++) {
+        const res = await fetch(url, { method, headers, body: JSON.stringify(body) });
+        if (res.status === 429 && attempt < 5) { await new Promise((r) => setTimeout(r, 2000 * (attempt + 1))); continue; } // 回数制限のときは待って再試行
+        return res;
+      }
+    };
+    let res = await send("PUT");
+    if (!res.ok) {
+      const text = await res.text();
+      if (res.status === 400 && /already exists/i.test(text)) res = await send("PATCH");
+      else throw new Error(`PUT contents/${p.id} → ${res.status} ${text}`);
+    }
+    if (!res.ok) throw new Error(`PATCH contents/${p.id} → ${res.status} ${await res.text()}`);
     ok++;
     if (ok % 10 === 0) console.log(`microCMS 投入 ${ok}/${posts.length}`);
   }
