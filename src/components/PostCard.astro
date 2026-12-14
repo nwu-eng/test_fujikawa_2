@@ -6,7 +6,7 @@ const src = imgSrc(post.thumbnail?.url);
 ---
 
 <article class="nwu-card" data-wide={post.wide ? "true" : "false"}>
-  <a href={`/posts/${post.id}/`}>
+  <a href={post.href ?? `/posts/${post.id}/`}>
     <span class="nwu-cat">{post.category}</span>
     <div class="thumb">
       {src ? <img src={src} alt="" loading="lazy" /> : <div class="noimg"></div>}

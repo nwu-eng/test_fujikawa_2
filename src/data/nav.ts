@@ -30,7 +30,7 @@ export const sortMenu: NavLink[] = [
   },
   {
     "label": "実験機器と設備",
-    "href": "https://eng.nara-wu.ac.jp/archives/category/environment/"
+    "href": "/archives/category/environment/"
   },
   {
     "label": "企業・地域連携",
@@ -139,7 +139,7 @@ export const navItems: NavItem[] = [
     "children": [
       {
         "label": "実験機器と設備紹介",
-        "href": "https://eng.nara-wu.ac.jp/archives/category/environment/"
+        "href": "/archives/category/environment/"
       },
       {
         "label": "NWU-Design-Lab",

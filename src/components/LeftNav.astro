@@ -1,6 +1,10 @@
 ---
 import { navItems, sortMenu, logoUrl } from "../data/nav";
 import { assetUrl } from "../lib/assets";
+import { getPageSlugs } from "../lib/cms";
+import { localizeHref } from "../lib/links";
+const slugs = await getPageSlugs();
+const L = (href: string) => localizeHref(href, slugs);
 const { current = "/" } = Astro.props;
 const isCurrent = (href: string) => href.startsWith("/") && href === current;
 ---
@@ -11,7 +15,7 @@ const isCurrent = (href: string) => href.startsWith("/") && href === current;
   <details class="nwu-sort">
     <summary>コンテンツ並べかえ</summary>
     <ul>
-      {sortMenu.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+      {sortMenu.map((s) => <li><a href={L(s.href)}>{s.label}</a></li>)}
     </ul>
   </details>
 
@@ -25,7 +29,7 @@ const isCurrent = (href: string) => href.startsWith("/") && href === current;
               <ul class="sub">
                 {item.children.map((c) => (
                   <li>
-                    <a href={c.href} aria-current={isCurrent(c.href) ? "page" : undefined}>
+                    <a href={L(c.href)} aria-current={isCurrent(L(c.href)) ? "page" : undefined}>
                       {c.label}
                       {c.external && <span class="ext" aria-hidden="true">↗</span>}
                     </a>
@@ -36,7 +40,7 @@ const isCurrent = (href: string) => href.startsWith("/") && href === current;
           </li>
         ) : (
           <li class:list={[{ current: isCurrent(item.href) }]}>
-            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            <a href={L(item.href)} aria-current={isCurrent(L(item.href)) ? "page" : undefined}>
               {item.label}
               {item.external && <span class="ext" aria-hidden="true">↗</span>}
             </a>

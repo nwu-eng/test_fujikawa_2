@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostGrid from "../../../components/PostGrid.astro";
+import { getPosts, getPageSlugs } from "../../../lib/cms";
+import { localizeHref } from "../../../lib/links";
+import { assetUrl } from "../../../lib/assets";
+import { environmentItems } from "../../../data/environment";
+
+// 旧サイトと同じ URL（/archives/category/environment/）。
+const known = new Set((await getPosts()).map((p) => p.id));
+const slugs = await getPageSlugs();
+const posts = environmentItems.map(({ postId, ...p }) => ({
+  ...p,
+  thumbnail: p.thumbnail ? { url: assetUrl(p.thumbnail.url) } : null,
+  // 投稿は、新サイトに取り込み済みなら内部ページ、なければ旧サイトの記事へ
+  href: p.href ? localizeHref(p.href, slugs) : postId && !known.has(postId) ? p.legacyUrl : undefined,
+}));
+---
+
+<BaseLayout
+  title="実験機器と設備"
+  tab="実験機器と設備"
+  h1="実験機器と設備"
+  description="奈良女子大学工学部の実験機器と設備の紹介です。"
+>
+  <PostGrid posts={posts} />
+</BaseLayout>

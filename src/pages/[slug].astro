@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPage, getPageSlugs } from "../lib/cms";
 
 export async function getStaticPaths() {
-  const slugs = (await getPageSlugs()).filter((s) => !["staff", "search", "page", "posts"].includes(s));
+  const slugs = (await getPageSlugs()).filter((s) => !["staff", "search", "page", "posts", "cooperation", "map-floorplan"].includes(s));
   const out = [];
   for (const slug of slugs) {
     const page = await getPage(slug);
