@@ -1,10 +1,11 @@
 ---
 import type { Sidebar } from "../lib/types";
+import { withBase } from "../lib/base";
 const { data } = Astro.props as { data: Sidebar };
 ---
 
 <aside class="nwu-right" aria-label="サイドバー">
-  <form action="/search/" method="get" class="nwu-search" role="search">
+  <form action={withBase("/search/")} method="get" class="nwu-search" role="search">
     <input type="search" name="q" aria-label="キーワード検索" />
     <button type="submit" aria-label="検索">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -19,7 +20,7 @@ const { data } = Astro.props as { data: Sidebar };
   <section>
     <h2 class="sr-only">新着情報</h2>
     <ul class="side-list">
-      {data.latest.map((l) => <li><a href={l.url}>{l.title}</a><time>{l.date}</time></li>)}
+      {data.latest.map((l) => <li><a href={withBase(l.url)}>{l.title}</a><time>{l.date}</time></li>)}
     </ul>
   </section>
 
@@ -27,18 +28,18 @@ const { data } = Astro.props as { data: Sidebar };
     <section>
       <h2 class="both">入試関連情報</h2>
       <ul class="side-list">
-        {data.admission.map((l) => <li><a href={l.url}>{l.title}</a><time>{l.date}</time></li>)}
+        {data.admission.map((l) => <li><a href={withBase(l.url)}>{l.title}</a><time>{l.date}</time></li>)}
       </ul>
     </section>
   )}
 
-  <a class="side-btn" href="/">ニュース一覧...</a>
+  <a class="side-btn" href={withBase("/")}>ニュース一覧...</a>
 
   {data.tags.length > 0 && (
     <section>
       <p class="kw">#キーワード</p>
       <ul class="chips">
-        {data.tags.map((t) => <li><a href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a></li>)}
+        {data.tags.map((t) => <li><a href={withBase(`/search/?q=${encodeURIComponent(t)}`)}>{t}</a></li>)}
       </ul>
     </section>
   )}

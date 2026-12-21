@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPosts, formatDate } from "../../lib/cms";
+import { withBase } from "../../lib/base";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -16,6 +17,6 @@ const { post } = Astro.props;
     {post.content
       ? <div class="wp-content" set:html={post.content} />
       : post.legacyUrl && <p class="legacy">この記事の本文は旧サイトで公開しています。<a href={post.legacyUrl}>元の記事を見る →</a></p>}
-    <p class="back"><a href="/">← トップへ戻る</a></p>
+    <p class="back"><a href={withBase("/")}>← トップへ戻る</a></p>
   </article>
 </BaseLayout>

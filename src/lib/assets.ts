@@ -8,6 +8,8 @@
  */
 const DEFAULT_TO = "https://nwu-eng.sakura.ne.jp/nwu-eng/wp-content/";
 
+import { rebaseHtml } from "./base";
+
 const raw = (import.meta.env.ASSET_BASE as string | undefined)?.trim();
 const TO = raw ? (raw.endsWith("/") ? raw : `${raw}/`) : DEFAULT_TO;
 
@@ -24,4 +26,4 @@ export const assetUrl = <T extends string | null | undefined>(url: T): T =>
   (typeof url === "string" ? swap(url) : url) as T;
 
 /** HTML の中の画像・リンクのURLをまとめて読み替える */
-export const rewriteAssets = (html: string): string => (html ? swap(html) : html);
+export const rewriteAssets = (html: string): string => (html ? rebaseHtml(swap(html)) : html);

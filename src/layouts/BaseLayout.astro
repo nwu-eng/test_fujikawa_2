@@ -5,6 +5,8 @@ import "../styles/wp-content.css";
 import LeftNav from "../components/LeftNav.astro";
 import RightSidebar from "../components/RightSidebar.astro";
 import { getSidebar } from "../lib/cms";
+import { withBase } from "../lib/base";
+const noindex = import.meta.env.PUBLIC_NOINDEX === "true"; // テスト公開用: 検索エンジンに載せない
 
 interface Props {
   title?: string;
@@ -24,7 +26,8 @@ const sidebar = await getSidebar();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

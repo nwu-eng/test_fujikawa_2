@@ -1,0 +1,50 @@
+# main ブランチに push すると、サイトをビルドして GitHub Pages に公開します（テスト公開用）。
+# 公開アドレス: https://<組織名またはユーザー名>.github.io/<リポジトリ名>/
+# 事前準備（GitHub の画面での設定）は README の「GitHub Pages で公開する」を参照。
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions 画面の「Run workflow」からも手動で実行できる
+  repository_dispatch: # microCMS の更新通知（Webhook）から実行する場合に使う
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+        env:
+          ASTRO_SITE: https://${{ github.repository_owner }}.github.io
+          ASTRO_BASE: /${{ github.event.repository.name }}
+          PUBLIC_NOINDEX: "true" # テスト公開: 検索エンジンに載せない（本番公開のときは外す）
+          # microCMS の値は、リポジトリの Settings → Secrets and variables → Actions に登録（無ければ手元データで表示）
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

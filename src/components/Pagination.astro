@@ -1,6 +1,7 @@
 ---
+import { withBase } from "../lib/base";
 const { page, totalPages } = Astro.props as { page: number; totalPages: number };
-const href = (n: number) => (n === 1 ? "/" : `/page/${n}/`);
+const href = (n: number) => withBase(n === 1 ? "/" : `/page/${n}/`);
 const hasPrev = page > 1;
 const hasNext = page < totalPages;
 const nums = Array.from({ length: totalPages }, (_, i) => i + 1);
