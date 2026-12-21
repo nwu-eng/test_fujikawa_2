@@ -24,3 +24,17 @@ body {
 img { max-width: 100%; height: auto; }
 a { color: var(--primary); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- 太さの統一（太字の多用を抑える） ----
+   本文・見出し・表の見出し・<strong> を細め（400〜500）にそろえる。
+   本当に太くしたい箇所だけ、HTML に class="fw-bold" を付ける。 */
+h1, h2, h3, h4, h5, h6, th, dt, legend, caption { font-weight: 500; }
+strong, b { font-weight: 500; }
+.nwu-main :is(h1, h2, h3, h4, h5, h6, th) { font-weight: 500; }
+.wp-content :is(h1, h2, h3, h4, h5, h6, th, strong, b, p, li, td, span) { font-weight: inherit; }
+.wp-content :is(h1, h2, h3, h4, h5, h6) { font-weight: 500; }
+.wp-content :is(strong, b, th) { font-weight: 500; }
+.wp-content p, .wp-content li, .wp-content td { font-weight: 400; }
+.wp-content :is(strong, b) :is(strong, b) { font-weight: inherit; }
+.wp-content [style*="font-weight:700"], .wp-content [style*="font-weight: 700"], .wp-content [style*="font-weight:bold"] { font-weight: 500 !important; }
+.fw-bold, .wp-content .fw-bold { font-weight: 700 !important; }

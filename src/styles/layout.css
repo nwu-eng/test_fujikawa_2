@@ -49,7 +49,7 @@
 .nwu-search input { flex: 1; min-width: 0; height: 47px; padding: 0 8px; border: 2px solid #ddd; border-radius: 0; font: inherit; }
 .nwu-search button { width: 68px; height: 47px; border: 0; background: var(--btn); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .nwu-search.big { max-width: 480px; }
-.nwu-right h2.both { display: flex; align-items: center; gap: .6em; font-size: 1.1rem; font-weight: 700; margin: 36px 0 12px; }
+.nwu-right h2.both { display: flex; align-items: center; gap: .6em; font-size: 1.1rem; font-weight: 500; margin: 36px 0 12px; }
 .nwu-right h2.both::before, .nwu-right h2.both::after { content: ""; flex: 1; border-top: 1px solid currentColor; }
 .side-list li { padding: 0 0 22px; line-height: 1.35; }
 .side-list a { display: block; color: var(--ink); text-decoration: none; font-size: 16px; letter-spacing: .05em; }
@@ -57,7 +57,7 @@
 .side-list time { display: block; margin-top: 6px; color: #222; font-size: 15px; letter-spacing: .12em; }
 .side-btn { display: block; text-align: center; padding: 10px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; margin: 8px 0 32px; }
 .side-btn:hover { background: var(--ink); color: #fff; }
-.nwu-right .kw { font-size: 1.15rem; font-weight: 700; margin: 0 0 10px; }
+.nwu-right .kw { font-size: 1.15rem; font-weight: 500; margin: 0 0 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .chips a { color: var(--primary); text-decoration: none; font-size: .9rem; }
 .chips a:hover { text-decoration: underline; }
@@ -101,7 +101,7 @@
 .staff-card img { width: 96px; height: 120px; object-fit: cover; flex: none; background: #eee; }
 .staff-card p { margin: 0; }
 .staff-card .role { font-size: 12px; color: var(--muted); }
-.staff-card .name { font-weight: 700; font-size: 1.05rem; }
+.staff-card .name { font-weight: 500; font-size: 1.05rem; }
 .staff-card .en { font-size: 12px; color: var(--muted); }
 .staff-card .fields { margin: 6px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.5; }
 .staff-card .links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }

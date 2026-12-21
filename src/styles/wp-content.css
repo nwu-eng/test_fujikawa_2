@@ -51,12 +51,18 @@
 .wp-block-gallery figure { margin: 0; }
 .wp-block-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 700px) { .wp-block-gallery, .wp-block-gallery.columns-4, .wp-block-gallery.columns-default { grid-template-columns: repeat(2, 1fr); } }
-.wp-block-image img { display: block; }
+.wp-content img { max-width: 100%; }
+.wp-block-image img, .wp-content figure > img { display: block; height: auto !important; } /* 画面を縮めたとき縦長に潰れない（元のHTMLに固定の高さが入っているため） */
+.wp-block-gallery .wp-block-image img, .wp-block-gallery figure > img { height: 100% !important; }
+/* YouTube などの埋め込み動画は、枠の幅に合わせて 16:9 で縮小 */
+.wp-content iframe[src*="youtube"], .wp-content iframe[src*="youtu.be"], .wp-content iframe[src*="vimeo"] { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.wp-block-embed, .wp-block-embed__wrapper { max-width: 100%; }
+.wp-block-embed.is-type-video .wp-block-embed__wrapper { position: relative; }
 .wp-block-separator { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
 /* VK Blocks */
 .vk_borderBox, .solid-kado-tit-inner, .solid-kado-tit-onborder { border: 2px solid var(--primary); padding: 1em; margin: 1.5em 0; position: relative; }
-.vk_borderBox .vk_borderBox_title, .solid-kado-tit-onborder > :first-child { font-weight: 700; }
+.vk_borderBox .vk_borderBox_title, .solid-kado-tit-onborder > :first-child { font-weight: 500; }
 .is-style-vk-heading-both_ends { display: flex; align-items: center; gap: .6em; text-align: center; }
 .is-style-vk-heading-both_ends::before, .is-style-vk-heading-both_ends::after { content: ""; flex: 1; border-top: 1px solid currentColor; }
 .is-style-vk-heading-background_fill_lightgray { background: #f0f0f0; padding: .4em .8em; }
@@ -81,9 +87,11 @@
 .center { text-align: center; }
 .maxw1100 { max-width: 1100px; margin-left: auto; margin-right: auto; }
 .border-dashed { border-style: dashed; }
-@media (min-width: 1025px) { .tablet, .mobile { display: none !important; } }
-@media (min-width: 701px) and (max-width: 1024px) { .pc, .mobile { display: none !important; } }
-@media (max-width: 700px) { .pc, .tablet { display: none !important; } }
+/* 画面幅ごとの表示切り替え。元サイトは .pc / .tablet / .mobile で出し分けている。
+   「pc tablet」のように複数付いた要素は、どれかに当てはまれば表示する（その画面向けのクラスを持たないものだけ隠す） */
+@media (min-width: 1025px) { :is(.tablet, .mobile):not(.pc) { display: none !important; } }
+@media (min-width: 701px) and (max-width: 1024px) { :is(.pc, .mobile):not(.tablet) { display: none !important; } }
+@media (max-width: 700px) { :is(.pc, .tablet):not(.mobile) { display: none !important; } }
 
 /* ブロックエディタの配色（Bootstrap系） */
 .has-green-color { color: #28a745; } .has-red-color { color: #dc3545; } .has-blue-color { color: #007bff; }
@@ -91,3 +99,58 @@
 .has-green-background-color { background: #28a745; } .has-red-background-color { background: #dc3545; } .has-blue-background-color { background: #007bff; }
 .has-black-background-color { background: #000; } .has-gray-background-color { background: #6c757d; } .has-gray-dark-background-color { background: #343a40; } .has-white-background-color { background: #fff; }
 .has-text-align-center { text-align: center; } .has-text-align-right { text-align: right; }
+
+/* VK Blocks の「画面幅ごとに非表示」。xs:〜575 sm:576〜767 md:768〜991 lg:992〜1199 xl-v2:1200〜1399 xxl:1400〜 */
+.vk_hidden { display: none !important; }
+@media (max-width: 575.98px) { .vk_hidden-xs { display: none !important; } }
+@media (min-width: 576px) and (max-width: 767.98px) { .vk_hidden-sm { display: none !important; } }
+@media (min-width: 768px) and (max-width: 991.98px) { .vk_hidden-md { display: none !important; } }
+@media (min-width: 992px) and (max-width: 1199.98px) { .vk_hidden-lg { display: none !important; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { .vk_hidden-xl-v2 { display: none !important; } }
+@media (min-width: 1400px) { .vk_hidden-xxl { display: none !important; } }
+
+/* 表は領域の中央に配置 */
+.wp-content .wp-block-table { margin-left: auto; margin-right: auto; }
+.wp-content .wp-block-table table, .wp-content table.has-fixed-layout { margin-left: auto; margin-right: auto; }
+
+/* 企業・地域連携の TOPICS：カード形式 */
+.wp-content .cat-post-widget.kigyou ul.category-posts-internal {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 18px;
+}
+@media (max-width: 1100px) { .wp-content .cat-post-widget.kigyou ul.category-posts-internal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .wp-content .cat-post-widget.kigyou ul.category-posts-internal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .wp-content .cat-post-widget.kigyou ul.category-posts-internal { grid-template-columns: 1fr; } }
+.wp-content .cat-post-widget.kigyou li.cat-post-item { margin: 0; padding: 0; border: 0; list-style: none; }
+.wp-content .cat-post-widget.kigyou li.cat-post-item > a {
+  display: block; height: 100%; box-sizing: border-box; padding: 16px;
+  border: 1px solid #ccc; background: #fff; color: inherit; text-decoration: none;
+  transition: box-shadow .2s, border-color .2s;
+}
+.wp-content .cat-post-widget.kigyou li.cat-post-item > a:hover { border-color: #888; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.wp-content .cat-post-widget.kigyou li.cat-post-item > a > div { display: flex; flex-direction: column; }
+.wp-content .cat-post-widget.kigyou .cat-post-date {
+  order: 1; align-self: flex-start; margin: 0 0 10px; padding: 1px 8px;
+  background: #e8e8e8; font-size: 1rem; letter-spacing: .08em; line-height: 1.5;
+}
+.wp-content .cat-post-widget.kigyou .cat-post-thumbnail { order: 2; display: block; margin: 0; background: #ccc; }
+.wp-content .cat-post-widget.kigyou .cat-post-crop { display: block; }
+.wp-content .cat-post-widget.kigyou .cat-post-crop img { display: block; width: 100%; height: auto !important; aspect-ratio: auto; }
+.wp-content .cat-post-widget.kigyou .cat-post-title {
+  order: 3; display: block; margin-top: 12px; font-size: 1rem; line-height: 1.7; font-weight: 400; letter-spacing: .06em;
+}
+
+/* 表が横に並ぶ場合（A方式・B方式など）も全体を中央に */
+.wp-content .wp-block-columns:has(table) { justify-content: center; }
+.wp-content .wp-block-column:has(table) { text-align: center; }
+.wp-content .wp-block-column:has(table) table { margin-left: auto; margin-right: auto; text-align: left; }
+.wp-content .wp-block-group:has(> .wp-block-table + .wp-block-table),
+.wp-content .wp-block-group:has(> figure > table):has(> figure ~ figure) { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.wp-content .wp-block-table { width: auto; max-width: 100%; }
+.wp-content .wp-block-columns .wp-block-table { width: 100%; }
+.wp-content .wp-block-table > table { width: auto; }
+
+/* Flexible Table Block（編入学試験の表など）：中央揃え */
+.wp-content .wp-block-flexible-table-block-table { display: block; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
+.wp-content .wp-block-flexible-table-block-table > table { width: 100%; margin-left: auto; margin-right: auto; }
+.wp-content .wp-block-flexible-table-block-table.is-scroll-on-mobile { overflow-x: auto; }
